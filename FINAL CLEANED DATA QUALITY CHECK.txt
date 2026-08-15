@@ -1,0 +1,207 @@
+======================================================================
+           FINAL CLEANED DATA QUALITY CHECK
+======================================================================
+
+======================================================================
+WEATHER DATASET
+======================================================================
+
+Shape: (4920, 11)
+Total rows: 4920
+Total columns: 11
+
+--- NULL Values Check ---
+weather_id           0
+date_time            0
+city                 0
+season               0
+temperature_c        0
+humidity             0
+rain_mm              0
+wind_speed_kmh       0
+visibility_m         0
+weather_condition    0
+air_pressure_hpa     0
+dtype: int64
+Total NULL values: 0
+✅ NO NULL VALUES - Perfect!
+
+--- Duplicate Check ---
+Full duplicate rows: 0
+Duplicate weather_id: 0
+✅ NO DUPLICATES - Perfect!
+
+--- Data Types ---
+weather_id                    int64
+date_time            datetime64[ns]
+city                         object
+season                     category
+temperature_c               float64
+humidity                      int64
+rain_mm                     float64
+wind_speed_kmh              float64
+visibility_m                  int64
+weather_condition          category
+air_pressure_hpa            float64
+dtype: object
+
+--- Categorical Value Counts ---
+Season distribution:
+season
+Winter    1307
+Summer    1210
+Spring    1208
+Autumn    1195
+Name: count, dtype: int64
+
+Weather condition distribution:
+weather_condition
+Clear    2411
+Rain     1280
+Fog       518
+Storm     477
+Snow      234
+Name: count, dtype: int64
+
+--- City Check ---
+Unique cities: ['London']
+City counts: city
+London    4920
+Name: count, dtype: int64
+
+--- Numeric Summary Statistics ---
+       temperature_c     humidity      rain_mm  wind_speed_kmh  visibility_m  \
+count    4920.000000  4920.000000  4920.000000     4920.000000   4920.000000   
+mean       11.674566    60.610772     9.274558       20.575062   5044.856301   
+std         7.738407    23.819814     8.812001       12.627641   2982.492137   
+min       -15.000000     0.000000     0.000000        0.003994     50.000000   
+25%         6.359371    40.000000     3.582018       13.283208   2587.500000   
+50%        11.329185    61.000000     7.525369       19.986063   5017.000000   
+75%        16.909556    81.000000    13.022673       26.645155   7458.250000   
+max        40.000000   100.000000   100.000000      150.000000  20000.000000   
+
+       air_pressure_hpa  
+count       4920.000000  
+mean        1012.865306  
+std           10.159385  
+min          977.072532  
+25%         1006.212047  
+50%         1012.836303  
+75%         1019.751195  
+max         1050.000000  
+
+--- Date Range ---
+Earliest date: 2024-01-01 00:00:00
+Latest date: 2025-01-09 22:12:00
+
+======================================================================
+TRAFFIC DATASET
+======================================================================
+
+Shape: (4881, 10)
+Total rows: 4881
+Total columns: 10
+
+--- NULL Values Check ---
+traffic_id          0
+date_time           0
+city                0
+area                0
+vehicle_count       0
+avg_speed_kmh       0
+accident_count      0
+congestion_level    0
+road_condition      0
+visibility_m        0
+dtype: int64
+Total NULL values: 0
+✅ NO NULL VALUES - Perfect!
+
+--- Duplicate Check ---
+Full duplicate rows: 0
+Duplicate traffic_id: 0
+✅ NO DUPLICATES - Perfect!
+
+--- Data Types ---
+traffic_id                   int64
+date_time           datetime64[ns]
+city                        object
+area                      category
+vehicle_count                int64
+avg_speed_kmh              float64
+accident_count               int64
+congestion_level          category
+road_condition            category
+visibility_m                 int64
+dtype: object
+
+--- Categorical Value Counts ---
+Area distribution:
+area
+Kensington    1008
+Southwark     1003
+Chelsea        963
+Islington      962
+Camden         945
+Name: count, dtype: int64
+
+Congestion level distribution:
+congestion_level
+Medium    1971
+Low       1911
+High       999
+Name: count, dtype: int64
+
+Road condition distribution:
+road_condition
+Dry        2932
+Wet        1215
+Damaged     514
+Snowy       220
+Name: count, dtype: int64
+
+--- City Check ---
+Unique cities: ['London']
+City counts: city
+London    4881
+Name: count, dtype: int64
+
+--- Numeric Summary Statistics ---
+       vehicle_count  avg_speed_kmh  accident_count  visibility_m
+count    4881.000000    4881.000000     4881.000000   4881.000000
+mean     2521.359967      61.631605        0.553575   5141.907191
+std      1501.805075      33.721199        0.976595   3010.121657
+min         4.000000       0.000000        0.000000     53.000000
+25%      1232.000000      31.928426        0.000000   2608.000000
+50%      2515.000000      61.670168        0.000000   5141.000000
+75%      3757.000000      90.959552        1.000000   7568.000000
+max     10000.000000     119.989012       15.000000  20000.000000
+
+--- Date Range ---
+Earliest date: 2024-01-01 00:00:00
+Latest date: 2025-01-09 22:12:00
+
+======================================================================
+           OVERALL CLEANING SUMMARY
+======================================================================
+
+---------------------------BEFORE CLEANING----------------------------
+Weather rows: 5000
+Traffic rows: 5000
+
+----------------------------AFTER CLEANING----------------------------
+Weather rows: 4920 (removed 80 rows)
+Traffic rows: 4881 (removed 119 rows)
+
+-------------------------DATA QUALITY CHECKS--------------------------
+✅✅✅ ALL DATASETS ARE PERFECTLY CLEAN! ✅✅✅
+
+✓ No NULL values
+✓ No duplicates
+✓ All data types correct
+✓ All categorical values valid
+✓ All outliers corrected
+
+🎉 READY FOR PHASE 3: MinIO Silver Upload & HDFS!
+
+======================================================================

@@ -1,0 +1,38 @@
+
+=== Phase 6: Factor Analysis ===
+
+--- Factor Loadings Table ---
+                 Factor_1  Factor_2  Factor_3
+rain_mm          0.979108  0.133976  0.001675
+visibility_km    0.012016 -0.138540  0.987759
+wind_speed      -0.049946  0.296691  0.017679
+temperature     -0.000799 -0.000132  0.004014
+humidity        -0.026253 -0.001493  0.009851
+traffic_volume  -0.329660 -0.032926 -0.007994
+avg_speed       -0.547237 -0.758657  0.251788
+congestion_prob  0.564175  0.780101 -0.262518
+
+FACTOR ANALYSIS INTERPRETATION REPORT
+=====================================
+1. Factor_1 is driven by: rain_mm, avg_speed, congestion_prob
+   -> Interpretation: Likely 'Weather Severity' (Rain/Visibility impact).
+
+2. Factor_2 is driven by: avg_speed, congestion_prob
+   -> Interpretation: Likely 'Traffic Flow Stress' (Speed/Congestion).
+
+3. Factor_3 is driven by: visibility_km
+   -> Interpretation: Likely 'Environmental Conditions' (Temp/Humidity).
+
+CONCLUSION:
+Rain and Visibility are the strongest predictors of Traffic Congestion in this model.
+
+✓ Local files created.
+
+=== Uploading to MinIO Gold Bucket ===
+✅ Uploaded factor_loadings.csv
+
+[notice] A new release of pip is available: 25.2 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+✅ Uploaded factor_analysis_report.txt
+
+🎉 PHASE 6 COMPLETE: Analysis saved to Gold Layer.

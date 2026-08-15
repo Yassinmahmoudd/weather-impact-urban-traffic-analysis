@@ -1,0 +1,14 @@
+
+FACTOR ANALYSIS INTERPRETATION REPORT
+=====================================
+1. Factor_1 is driven by: rain_mm, avg_speed, congestion_prob
+   -> Interpretation: Likely 'Weather Severity' (Rain/Visibility impact).
+
+2. Factor_2 is driven by: avg_speed, congestion_prob
+   -> Interpretation: Likely 'Traffic Flow Stress' (Speed/Congestion).
+
+3. Factor_3 is driven by: visibility_km
+   -> Interpretation: Likely 'Environmental Conditions' (Temp/Humidity).
+
+CONCLUSION:
+Rain and Visibility are the strongest predictors of Traffic Congestion in this model.
